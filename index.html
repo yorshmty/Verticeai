@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vértice AI | Sistemas Comerciales con Inteligencia Artificial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #090D16; color: #F1F5F9; }
+    .glass {
+      background: rgba(24, 31, 47, 0.8);
+      border: 1px solid #1E293B;
+      box-shadow: 0 0 25px rgba(163, 230, 53, 0.18);
+    }
+    .grid-bg {
+      background-image: radial-gradient(#A3E635 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-color: #090D16;
+    }
+  </style>
+</head>
+  <body class="font-sans antialiased bg-zinc-950 text-zinc-100 selection:bg-lime-400/20 selection:text-zinc-950 overflow-x-hidden">
+  <div id="vertice-splash" class="fixed inset-0 z-[100] bg-black flex items-center justify-center transition-opacity duration-700">
+    <div class="absolute w-64 h-64 rounded-full bg-emerald-400/25 blur-3xl animate-pulse pointer-events-none"></div>
+    <img src="logo-vertice.png" alt="Vértice AI" class="relative z-10 w-64 sm:w-80 animate-pulse drop-shadow-[0_0_35px_rgba(163,230,53,0.45)] mix-blend-screen [mask-image:radial-gradient(circle,black_45%,transparent_72%)]" />
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 glass border-b border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl object-cover">
+          <img src="logo-vertice.png" alt="Vértice AI" class="w-full h-full object-cover rounded-xl" />
+        </div>
+        <span class="font-display font-bold text-lg tracking-tight text-white">Vértice <span class="text-lime-400">AI</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm text-zinc-400 font-medium">
+        <a href="#proyectos" class="hover:text-lime-400 transition">Soluciones</a>
+        <a href="#proyectos" class="hover:text-lime-400 transition">Proyectos</a>
+        <a href="#proceso" class="hover:text-lime-400 transition">Cómo Trabajamos</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="#contacto" class="px-4 py-2 rounded-xl bg-lime-400 text-zinc-950 font-bold text-xs sm:text-sm hover:bg-lime-300 transition shadow-[0_0_25px_rgba(163,230,53,0.35)]">
+          <i class="fa-solid fa-robot mr-1.5"></i>Diagnóstico Gratis
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero" class="relative overflow-hidden pt-24 sm:pt-28 pb-24 sm:pb-28 px-4 sm:px-6 border-b border-zinc-800/50 bg-zinc-950" style="background-color: #090D16; background-image: radial-gradient(circle at 75% 30%, rgba(6, 182, 212, 0.14), transparent 55%);">
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-lime-400/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-lime-400/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="grid lg:grid-cols-2 gap-8 items-center">
+        <!-- Left Column -->
+        <div class="space-y-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-lime-400/20 text-lime-400 border border-lime-400/40">
+            <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
+            Vértice AI · Ventas en web y WhatsApp
+          </span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight tracking-tight">
+            Automatizamos tus ventas y cotizaciones en WhatsApp y Web en menos de 2 semanas.
+          </h1>
+          <p class="text-zinc-300 text-base sm:text-lg leading-relaxed">
+            Responde al instante, genera cotizaciones y agenda citas 24/7 sin contratar más personal. Para profesionistas independientes, negocios locales y empresas.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <a href="#contacto" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-lime-400 text-zinc-950 font-bold text-sm hover:bg-lime-300 transition shadow-xl shadow-[0_0_25px_rgba(163,230,53,0.35)]">
+              Solicitar Demo
+            </a>
+            <a href="#proyectos" class="w-full sm:w-auto px-7 py-3.5 rounded-xl border border-lime-400/30 text-lime-400 font-semibold text-sm hover:bg-lime-400/10 transition">
+              Ver Caso Real
+            </a>
+          </div>
+        </div>
+        <!-- Right Column: Dynamic Hero Simulator -->
+        <div class="mt-8 lg:mt-0 mb-16 lg:mb-0 relative">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden h-[560px] flex flex-col">
+            <!-- Tabs -->
+            <div class="flex bg-zinc-900 border-b border-zinc-800">
+              <button onclick="switchHeroTab('local')" id="htab-local" class="flex-1 py-2.5 text-xs font-bold text-zinc-400 border-b-2 border-transparent hover:text-zinc-200 transition">🍔 Comercio Local</button>
+              <button onclick="switchHeroTab('servicios')" id="htab-servicios" class="flex-1 py-2.5 text-xs font-bold text-zinc-400 border-b-2 border-transparent hover:text-zinc-200 transition">🩺 Servicios / Citas</button>
+              <button onclick="switchHeroTab('industrial')" id="htab-industrial" class="flex-1 py-2.5 text-xs font-bold text-lime-400 border-b-2 border-lime-400 bg-lime-400/10 transition">🏭 B2B / Industrial</button>
+            </div>
+            <!-- Inner header -->
+            <div class="bg-zinc-950/80 px-4 py-3 border-b border-zinc-800">
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-lg bg-lime-400 flex items-center justify-center text-zinc-950 text-[10px] font-bold">V</div>
+                <div class="flex-1">
+                  <div class="text-xs font-bold text-zinc-100" id="hero-header-name">Distribuidora Industrial del Norte · Asistente IA</div>
+                  <div class="flex items-center gap-1 text-[10px]">
+                    <span class="w-1 h-1 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-emerald-300">En línea · Respuesta &lt; 2 seg</span>
+                    <span class="w-1 h-1 rounded-full bg-zinc-700"></span>
+                    <span class="text-zinc-500 font-bold text-[9px] uppercase tracking-tighter">API Oficial</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Chat area -->
+            <div class="p-3 space-y-2 overflow-y-auto h-[340px] bg-[#0B141A]" id="hero-chat-area">
+              <!-- Pre-rendered: B2B / Industrial -->
+              <div class="flex gap-2">
+                <div class="bg-[#17212C] text-zinc-100 p-3 rounded-xl rounded-tl-none border border-zinc-700 max-w-[80%]">
+                  <p class="text-sm text-zinc-100 mb-1">Necesito cotización de 45 unidades modelo V-200 con entrega a Apodaca y factura.</p>
+                  <span class="text-[10px] text-zinc-500">14:20</span>
+                </div>
+              </div>
+              <div class="flex justify-end gap-2">
+                <div class="bg-lime-400 text-zinc-950 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto relative">
+                  <p class="text-sm text-white mb-2">¡Claro! Tenemos 62 unidades en stock. Con el descuento de volumen del 12%:</p>
+                  <button onclick="confirmOrder()" class="px-3 py-1.5 rounded-lg bg-white text-zinc-950 text-xs font-bold hover:bg-lime-100 transition shadow-[0_0_25px_rgba(163,230,53,0.35)] flex items-center gap-1 mt-2">
+                    <span>Confirmar pedido y facturar</span>
+                  </button>
+                  <button onclick="transferToAgent()" class="px-3 py-1.5 rounded-lg bg-white text-zinc-950 text-xs font-bold hover:bg-lime-100 transition shadow-[0_0_25px_rgba(163,230,53,0.35)] flex items-center gap-1 mt-1">
+                    <span>Pasar a asesor humano</span>
+                  </button>
+                  <div id="order-confirmed-industrial" class="hidden mt-2 flex items-start gap-2">
+                    <div class="bg-lime-400/15 border border-lime-400/40 text-lime-300 p-2 rounded-lg max-w-[75%]">
+                      <p class="text-sm text-lime-300 mb-1">✅ Folio #B2B-809 generado y enviado a facturación.</p>
+                    </div>
+                  </div>
+                  <div class="bg-zinc-900/50 p-3 rounded-lg border border-zinc-700 mt-2 max-w-[80%] cursor-pointer" onclick="openPDFModal()">
+                    <div class="flex items-start gap-2 mb-1">
+                      <i class="fa-solid fa-file-pdf text-lime-400 text-[10px] mt-0.5"></i>
+                      <span class="text-xs font-bold text-lime-400">Cotizacion_Mayoreo_2026.pdf</span>
+                    </div>
+                    <p class="text-[10px] font-bold text-lime-400 uppercase tracking-tighter mt-1">Subtotal: $38,250 · IVA incluido · Entrega 24h</p>
+                    <button class="mt-2 text-[10px] font-bold text-lime-400 hover:text-lime-300 flex items-center gap-1">
+                      <span>Ver Cotización PDF</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Typing indicator -->
+            <div class="p-3" id="hero-typing" style="display:none;">
+              <div class="flex gap-2">
+                <div class="bg-zinc-800 text-zinc-400 p-2 rounded-xl rounded-tr-none text-[10px] max-w-[60%]">
+                  <div class="flex items-center gap-1">
+                    <span class="w-1 h-1 rounded-full bg-zinc-500 animate-pulse"></span>
+                    <span class="w-1 h-1 rounded-full bg-zinc-500 animate-pulse" style="animation-delay: 0.2s"></span>
+                    <span class="w-1 h-1 rounded-full bg-zinc-500 animate-pulse" style="animation-delay: 0.4s"></span>
+                    <span class="ml-0.5">IA escribiendo</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Bottom input bar -->
+            <div class="p-2 border-t border-zinc-700 bg-zinc-950">
+              <div class="flex gap-2">
+                <input id="hero-input" type="text" placeholder="Escribe un mensaje..." class="flex-1 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-xs outline-none focus:border-lime-400 focus:ring-1 focus:ring-lime-400" />
+                <button onclick="heroSendInput()" class="px-3 py-2 rounded-xl bg-lime-400 text-zinc-950 text-xs font-bold hover:bg-lime-300 transition shadow-[0_0_25px_rgba(163,230,53,0.35)]">
+                  <i class="fa-solid fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANTES VS DESPUÉS -->
+  <section class="py-20 px-4 sm:px-6 max-w-7xl mx-auto bg-zinc-950 border-t border-zinc-800/80">
+    <div class="text-center max-w-2xl mx-auto mb-14 space-y-2">
+      <span class="text-xs font-bold uppercase tracking-widest text-lime-400">Antes y Después</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">El impacto de automatizar tu atención y ventas</h2>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
+      <div class="bg-zinc-900/80 rounded-2xl p-8 border border-zinc-800 text-zinc-100 border-l-4 border-red-500">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-red-900/30 text-red-400 flex items-center justify-center">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white">Sin Vértice AI</h3>
+        </div>
+        <ul class="space-y-3 text-zinc-400 text-sm">
+          <li class="flex items-start gap-2">
+            <span class="text-red-500 flex-shrink-0 mt-0.5">✕</span>
+            <span>Mensajes sin responder por horas: los clientes esperan fuera de horario</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-red-500 flex-shrink-0 mt-0.5">✕</span>
+            <span>Pedidos o cotizaciones perdidas: no hay atención los fines de semana o por la noche</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-red-500 flex-shrink-0 mt-0.5">✕</span>
+            <span>Equipo saturado: contestando siempre las mismas preguntas repetitivas</span>
+          </li>
+        </ul>
+      </div>
+      <div class="bg-zinc-900/80 rounded-2xl p-8 border border-zinc-800 text-zinc-100 border-l-4 border-lime-400">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-lime-900/30 text-lime-400 flex items-center justify-center">
+            <i class="fa-solid fa-rocket"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white">Con Vértice AI</h3>
+        </div>
+        <ul class="space-y-3 text-zinc-400 text-sm">
+          <li class="flex items-start gap-2">
+            <span class="text-lime-400 flex-shrink-0 mt-0.5">✓</span>
+            <span>Respuesta en segundos 24/7: asistente IA atiende siempre, incluso fines de semana y noches</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-lime-400 flex-shrink-0 mt-0.5">✓</span>
+            <span>Pedidos, citas y cotizaciones listos al instante sin que tú tengas que escribir</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-lime-400 flex-shrink-0 mt-0.5">✓</span>
+            <span>Traspaso limpio a tu equipo humano para cerrar ventas o atender casos especiales</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS REALES (Portfolio) -->
+  <section id="proyectos" class="py-20 px-4 sm:px-6 max-w-7xl mx-auto bg-zinc-950 border-t border-zinc-800/80">
+    <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+      <span class="text-xs font-bold uppercase tracking-widest text-lime-400">Proyectos Reales</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Soluciones adaptables a tu giro</h2>
+    </div>
+    <div class="grid sm:grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="glass rounded-2xl overflow-hidden border-zinc-800 hover:shadow-[0_0_25px_rgba(34,211,238,0.18)] transition shadow-sm flex flex-col">
+        <div class="h-48 w-full object-cover" style="background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80');"></div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-lime-400">Comercio Local</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Comercio Local y Comida</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Página informativa profesional, asistente IA para pedidos y reservas por WhatsApp, calendario de disponibilidad en tiempo real.
+          </p>
+          <a href="#contacto" class="mt-auto px-6 py-3 rounded-xl bg-lime-400 text-zinc-950 font-bold text-sm border border-lime-400 hover:bg-lime-300 transition text-center block" onclick="document.getElementById('c-giro').value='Comercio Local y Comida'; document.getElementById('contacto').scrollIntoView({behavior:'smooth'});">
+            Solicitar demo de este giro
+          </a>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl overflow-hidden border-zinc-800 hover:shadow-[0_0_25px_rgba(34,211,238,0.18)] transition shadow-sm flex flex-col">
+        <div class="h-48 w-full object-cover" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80');"></div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-lime-400">Servicios</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Servicios y Agenda</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Asistente IA que califica prospectos 24/7, agenda citas directamente en tu calendario y envía recordatorios automáticos por WhatsApp.
+          </p>
+          <a href="#contacto" class="mt-auto px-6 py-3 rounded-xl bg-lime-400 text-zinc-950 font-bold text-sm border border-lime-400 hover:bg-lime-300 transition text-center block" onclick="document.getElementById('c-giro').value='Servicios y Agenda'; document.getElementById('contacto').scrollIntoView({behavior:'smooth'});">
+            Solicitar demo de este giro
+          </a>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl overflow-hidden border-zinc-800 hover:shadow-[0_0_25px_rgba(34,211,238,0.18)] transition shadow-sm flex flex-col">
+        <div class="h-48 w-full object-cover" style="background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80');"></div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-lime-400">Industria y Distribuidores</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Distribuidora Industrial y Mayoristas</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Catálogo de 26 productos con búsqueda instantánea, cotizaciones en PDF con tu marca y asistente de ventas IA disponible las 24 horas, los 7 días de la semana.
+          </p>
+          <a href="#" class="mt-auto px-6 py-3 rounded-xl bg-lime-400 text-zinc-950 font-bold text-sm border border-lime-400 hover:bg-lime-300 transition text-center block" onclick="switchHeroTab('industrial'); document.getElementById('hero').scrollIntoView({behavior:'smooth'});">
+            Probar este escenario
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso" class="py-20 px-4 sm:px-6 max-w-7xl mx-auto bg-zinc-950 border-t border-zinc-800/80">
+    <div class="text-center max-w-2xl mx-auto mb-16 space-y-2">
+      <span class="text-xs font-bold uppercase tracking-widest text-lime-400">Proceso</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">De cero a vendiendo en 4 hitos</h2>
+    </div>
+    <div class="relative max-w-5xl mx-auto">
+      <div class="absolute top-[48px] left-0 right-0 h-px bg-zinc-800"></div>
+      <div class="flex flex-col sm:flex-row gap-8 justify-between items-start sm:items-center">
+        <div class="flex flex-col items-center relative z-10 w-full sm:w-auto">
+          <div class="w-10 h-10 rounded-full bg-zinc-800 text-white flex items-center justify-center font-bold mb-3 shadow-lg shadow-zinc-900/20">1</div>
+          <h3 class="font-display font-bold text-lg text-white text-center">Cotizas</h3>
+          <p class="text-xs text-zinc-400 text-center">Nos cuentas qué vendes y a quién.</p>
+        </div>
+        <div class="flex flex-col items-center relative z-10 w-full sm:w-auto">
+          <div class="w-10 h-10 rounded-full bg-lime-400 text-zinc-950 flex items-center justify-center font-bold mb-3 shadow-lg shadow-[0_0_25px_rgba(163,230,53,0.35)]">2</div>
+          <h3 class="font-display font-bold text-lg text-white text-center">Anticipo 50%</h3>
+          <p class="text-xs text-zinc-400 text-center">Señal para iniciar el desarrollo.</p>
+        </div>
+        <div class="flex flex-col items-center relative z-10 w-full sm:w-auto">
+          <div class="w-10 h-10 rounded-full bg-lime-400 text-zinc-950 flex items-center justify-center font-bold mb-3 shadow-lg shadow-[0_0_25px_rgba(163,230,53,0.35)]">3</div>
+          <h3 class="font-display font-bold text-lg text-white text-center">Construcción</h3>
+          <p class="text-xs text-zinc-400 text-center">Web, asistente IA, PDFs y WhatsApp listos.</p>
+        </div>
+        <div class="flex flex-col items-center relative z-10 w-full sm:w-auto">
+          <div class="w-10 h-10 rounded-full bg-lime-400 text-zinc-950 flex items-center justify-center font-bold mb-3 shadow-lg shadow-[0_0_25px_rgba(163,230,53,0.35)]">4</div>
+          <h3 class="font-display font-bold text-lg text-white text-center">Entrega con propiedad total</h3>
+          <p class="text-xs text-zinc-400 text-center">Código, dominios y claves 100% tuyos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GARANTÍAS DE CONFIANZA -->
+  <section id="garantias" class="py-20 px-4 sm:px-6 max-w-7xl mx-auto bg-zinc-950 border-t border-zinc-800/80">
+    <div class="text-center max-w-2xl mx-auto mb-14 space-y-2">
+      <span class="text-xs font-bold uppercase tracking-widest text-lime-400">Garantías de Confianza</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Lo que nos distingue</h2>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div class="glass rounded-2xl p-8 text-center border-lime-400/40">
+        <div class="w-12 h-12 rounded-xl bg-lime-900/30 text-lime-400 flex items-center justify-center mx-auto mb-4 text-xl">
+          <i class="fa-solid fa-key"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg text-white mb-2">Propiedad Total</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Tú eres dueño de las cuentas, claves de API, dominio y código generado. No hay dependencia de Vértice AI para operar tu sistema.
+        </p>
+      </div>
+      <div class="glass rounded-2xl p-8 text-center border-lime-400/40">
+        <div class="w-12 h-12 rounded-xl bg-lime-900/30 text-lime-400 flex items-center justify-center mx-auto mb-4 text-xl">
+          <i class="fa-solid fa-user-tie"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg text-white mb-2">Control Humano</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          La IA atiende y califica, pero un vendedor humano entra en los cierres complejos y toma el control cuando se necesita negociación directa.
+        </p>
+      </div>
+      <div class="glass rounded-2xl p-8 text-center border-lime-400/40">
+        <div class="w-12 h-12 rounded-xl bg-lime-900/30 text-lime-400 flex items-center justify-center mx-auto mb-4 text-xl">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg text-white mb-2">Despliegue Rápido y Sin Fricción</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Integrado directamente a tu WhatsApp y sitio web en días, sin obligarte a cambiar tu forma de trabajar.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAQUETES -->
+  <section id="paquetes" class="py-20 px-4 sm:px-6 max-w-7xl mx-auto bg-zinc-950 border-t border-zinc-800/80">
+    <div class="text-center max-w-2xl mx-auto mb-14 space-y-2">
+      <span class="text-xs font-bold uppercase tracking-widest text-lime-400">Paquetes</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Planes para tu negocio</h2>
+    </div>
+    <div class="grid sm:grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="glass rounded-2xl p-8 space-y-4 flex flex-col border-zinc-800">
+        <div class="text-center">
+          <h3 class="font-display font-bold text-lg text-white">Esencial</h3>
+          <p class="text-lime-400 font-bold text-xl">$5,900 MXN <span class="text-xs font-normal text-zinc-400">implementación única (5-7 días)</span></p>
+          <p class="text-[10px] text-zinc-400 mt-1">Mantenimiento mensual opcional; APIs y licencias de terceros se pagan directo al proveedor.</p>
+        </div>
+        <ul class="space-y-2 text-zinc-400 text-sm">
+          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Asistente 24/7</li>
+          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Catálogo inteligente básico</li>
+          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Fichas en PDF con blindaje</li>
+        </ul>
+        <a href="#contacto" class="mt-auto px-6 py-3 rounded-xl bg-lime-400 text-zinc-950 font-bold text-sm border border-lime-400 hover:bg-lime-300 transition text-center block">Elegir Esencial</a>
+      </div>
+      <div class="glass rounded-2xl p-8 space-y-4 flex flex-col border-lime-400/40 shadow-[0_0_25px_rgba(163,230,53,0.18)] relative">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-lime-400 text-zinc-950 text-xs font-bold px-3 py-1 rounded-full">Más Popular</div>
+        <div class="text-center">
+          <h3 class="font-display font-bold text-lg text-white">Crecimiento</h3>
+          <p class="text-lime-400 font-bold text-xl">$12,900 MXN <span class="text-xs font-normal text-zinc-400">implementación única (2 semanas)</span></p>
+          <p class="text-[10px] text-zinc-400 mt-1">Mantenimiento mensual opcional; APIs y licencias de terceros se pagan directo al proveedor.</p>
+        </div>
+        <ul class="space-y-2 text-zinc-400 text-sm">
+          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Todo lo de Esencial</li>
+          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Buscador de productos y servicios</li>
+          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Asistente de preventa con IA</li>
+          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Control humano en cierres</li>
+        </ul>
+        <a href="#contacto" class="mt-auto px-6 py-3 rounded-xl bg-lime-400 text-zinc-950 font-bold text-sm border border-lime-400 hover:bg-lime-300 transition text-center block shadow-[0_0_25px_rgba(163,230,53,0.35)]">Elegir Crecimiento</a>
+      </div>
+      <div class="glass rounded-2xl p-8 space-y-4 flex flex-col border-zinc-800">
+        <div class="text-center">
+          <h3 class="font-display font-bold text-lg text-white">Ingeniería a la Medida</h3>
+          <p class="text-lime-400 font-bold text-xl">Cotización según alcance</p>
+          <p class="text-[10px] text-zinc-400 mt-1">Precios personalizados; APIs y licencias de terceros se cargan directo a tu cuenta de proveedor.</p>
+        </div>
+        <ul class="space-y-2 text-zinc-400 text-sm">
+          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Todo lo de Crecimiento</li>
+          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Integraciones a ERP/CRM</li>
+          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Catálogos ilimitados y zonas de precio</li>
+          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Soporte prioritario y SLA</li>
+        </ul>
+        <a href="#contacto" class="mt-auto px-6 py-3 rounded-xl bg-lime-400 text-zinc-950 font-bold text-sm border border-lime-400 hover:bg-lime-300 transition text-center block">Solicitar Cotización</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-20 px-4 sm:px-6 max-w-3xl mx-auto bg-zinc-950 border-t border-zinc-800/80">
+    <div class="text-center max-w-2xl mx-auto mb-14 space-y-2">
+      <span class="text-xs font-bold uppercase tracking-widest text-lime-400">Preguntas frecuentes</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Dudas comunes</h2>
+    </div>
+    <div class="space-y-3">
+      <details class="glass rounded-xl p-4 border-zinc-800">
+        <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center">
+          ¿Hay costos mensuales ocultos o pagos adicionales?
+          <i class="fa-solid fa-chevron-down text-lime-400 text-xs transition-transform"></i>
+        </summary>
+        <p class="mt-3 text-zinc-400 text-sm leading-relaxed">
+          No hay costos ocultos. Tú pagas directamente tu uso de WhatsApp e IA (normalmente muy bajo, casi simbólico) y no te agregamos ningún recargo ni comisión mensual.
+        </p>
+      </details>
+      <details class="glass rounded-xl p-4 border-zinc-800">
+        <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center">
+          ¿Qué pasa si el asistente no sabe responder o el cliente pide hablar con una persona?
+          <i class="fa-solid fa-chevron-down text-lime-400 text-xs transition-transform"></i>
+        </summary>
+        <p class="mt-3 text-zinc-400 text-sm leading-relaxed">
+          El asistente transfiere la conversación y un resumen del chat directamente a tu vendedor humano, para que tú o tu equipo cierren la venta o atiendan el caso personalmente.
+        </p>
+      </details>
+      <details class="glass rounded-xl p-4 border-zinc-800">
+        <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center">
+          ¿La página, mis contactos y todo el sistema son 100% míos?
+          <i class="fa-solid fa-chevron-down text-lime-400 text-xs transition-transform"></i>
+        </summary>
+        <p class="mt-3 text-zinc-400 text-sm leading-relaxed">
+          Sí. Todo queda en tus propias cuentas: el dominio, los contactos, los mensajes y el sistema generado. No dependes de Vértice AI para operar y no hay exclusividad.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="py-20 px-4 sm:px-6 border-t border-zinc-800/80 bg-zinc-950">
+    <div class="max-w-2xl mx-auto glass rounded-3xl p-8 space-y-6">
+      <div class="text-center space-y-2">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Cotiza tu sistema con Vértice AI</h2>
+        <p class="text-zinc-400 text-sm">Cuéntanos qué vende tu empresa y te preparamos una demo funcional.</p>
+      </div>
+      <form onsubmit="enviarCotizacion(event)" class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input id="c-nombre" required name="nombre" type="text" placeholder="Tu nombre" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm focus:border-lime-400 outline-none focus:ring-2 focus:ring-lime-400/20" />
+          <input id="c-empresa" required name="empresa" type="text" placeholder="Empresa / Giro" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm focus:border-lime-400 outline-none focus:ring-2 focus:ring-lime-400/20" />
+          <input id="c-giro" name="giro" type="text" placeholder="Giro / Tipo de negocio" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm focus:border-lime-400 outline-none focus:ring-2 focus:ring-lime-400/20" />
+          <input id="c-contacto" required name="contacto" type="text" placeholder="WhatsApp o Correo electrónico" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm focus:border-lime-400 outline-none focus:ring-2 focus:ring-lime-400/20" />
+        </div>
+        <textarea id="c-detalle" required name="detalle" rows="3" placeholder="¿Qué necesitas automatizar o vender? (catálogo, cotizador, asistente IA...)" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm focus:border-lime-400 outline-none focus:ring-2 focus:ring-lime-400/20"></textarea>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-lime-400 text-zinc-950 font-bold text-sm hover:bg-lime-300 transition shadow-[0_0_25px_rgba(163,230,53,0.35)]">
+          Enviar Solicitud
+        </button>
+        <p id="c-estado" class="text-xs text-center text-lime-400 hidden"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="py-8 text-center text-xs text-zinc-400 border-t border-zinc-800/80">
+    © 2026 Vértice AI · Monterrey, N.L. · Todos los derechos reservados.
+  </footer>
+
+  <!-- CHATBOT FLOTANTE VÉRTICE AI -->
+  <div id="vertice-bot-win" class="hidden fixed bottom-[100px] right-4 sm:right-6 z-50 w-[92vw] max-w-sm glass rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+    <div class="px-4 py-3 bg-zinc-900 border-b border-zinc-800 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-lime-400 text-zinc-950 flex items-center justify-center font-bold text-xs">V</div>
+        <div>
+          <p class="text-xs font-bold text-white">Asistente Vértice AI</p>
+          <p class="text-[10px] text-lime-400">En línea · Preventa</p>
+        </div>
+      </div>
+      <button onclick="toggleVerticeBot()" class="text-zinc-400 hover:text-white transition"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="vertice-bot-msgs" class="p-4 space-y-3 h-72 overflow-y-auto bg-zinc-900">
+      <div class="bg-zinc-800 text-zinc-100 p-3 rounded-xl rounded-tl-none border border-zinc-700">
+        Hola, soy el asistente de <strong>Vértice AI</strong>. Pregúntame cómo podemos ayudarte a vender más con tu página web y WhatsApp.
+      </div>
+      <div class="p-3 space-y-2">
+        <div class="text-[10px] font-bold text-zinc-400 uppercase tracking-wider mb-1">Prueba rápido:</div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button onclick="quickReply('Tengo un negocio local / tienda')" class="flex-1 px-3 py-2 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-100 text-xs font-semibold hover:bg-lime-400 hover:text-zinc-950 hover:border-lime-400 transition text-left">
+            <i class="fa-solid fa-store mr-2 text-lime-400"></i> Tengo un negocio local / tienda
+          </button>
+          <button onclick="quickReply('Tengo una empresa / distribuidora')" class="flex-1 px-3 py-2 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-100 text-xs font-semibold hover:bg-lime-400 hover:text-zinc-950 hover:border-lime-400 transition text-left">
+            <i class="fa-solid fa-building mr-2 text-lime-400"></i> Tengo una empresa / distribuidora
+          </button>
+          <button onclick="quickReply('¿Cómo se conecta a mi WhatsApp?')" class="flex-1 px-3 py-2 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-100 text-xs font-semibold hover:bg-lime-400 hover:text-zinc-950 hover:border-lime-400 transition text-left">
+            <i class="fa-solid fa-link mr-2 text-lime-400"></i> ¿Cómo se conecta a mi WhatsApp?
+          </button>
+        </div>
+      </div>
+    </div>
+    <form onsubmit="responderBot(event)" class="p-3 border-t border-zinc-800 flex gap-2 bg-zinc-900">
+      <input id="vertice-bot-input" type="text" placeholder="Escribe tu pregunta..." class="flex-1 px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-100 text-xs outline-none focus:border-lime-400 focus:ring-2 focus:ring-lime-400/20" />
+      <button type="submit" class="px-3.5 py-2 rounded-xl bg-lime-400 text-zinc-950 font-bold text-xs hover:bg-lime-300 transition shadow-[0_0_25px_rgba(163,230,53,0.35)]">Enviar</button>
+    </form>
+  </div>
+
+  <button id="vertice-bot-fab" onclick="toggleVerticeBot()" class="fixed bottom-5 right-5 z-40 px-3.5 py-2.5 text-xs rounded-full bg-lime-400 text-zinc-950 font-bold shadow-xl shadow-[0_0_25px_rgba(163,230,53,0.25)] hover:bg-lime-300 transition flex items-center gap-2">
+    <i class="fa-solid fa-robot"></i>
+    <span class="hidden sm:inline">Hablar con Vértice AI</span>
+  </button>
+
+  <script>
+    function toggleVerticeBot() {
+      const win = document.getElementById('vertice-bot-win');
+      const fab = document.getElementById('vertice-bot-fab');
+      win.classList.toggle('hidden');
+      fab.classList.toggle('hidden');
+    }
+
+    function switchHeroTab(tab) {
+      pauseHeroLoop();
+      ['local', 'servicios', 'industrial'].forEach(t => {
+        const btn = document.getElementById('htab-' + t);
+        if (t === tab) {
+          btn.className = 'flex-1 py-2.5 text-xs font-bold text-lime-400 border-b-2 border-lime-400 bg-lime-400/10 transition';
+        } else {
+          btn.className = 'flex-1 py-2.5 text-xs font-bold text-zinc-400 border-b-2 border-transparent hover:text-zinc-200 transition';
+        }
+      });
+
+      const area = document.getElementById('hero-chat-area');
+      const typing = document.getElementById('hero-typing');
+
+      // Show typing indicator
+      typing.style.display = 'block';
+      area.scrollTop = area.scrollHeight;
+
+      setTimeout(() => {
+        typing.style.display = 'none';
+
+        if (tab === 'local') {
+          area.innerHTML = `
+            <div class="flex gap-2">
+              <div class="bg-[#17212C] text-zinc-100 p-3 rounded-xl rounded-tl-none border border-zinc-700 max-w-[80%]">
+                <p class="text-sm text-zinc-100 mb-1">Hola, quiero 2 combos clásicos con refresco para llevar a Contry.</p>
+                <span class="text-[10px] text-zinc-500">14:20</span>
+              </div>
+            </div>
+            <div class="flex justify-end gap-2">
+              <div class="bg-lime-400 text-zinc-950 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto relative">
+                <p class="text-sm text-white mb-2">¡Claro! 2 combos clásicos + refresco = <span class="font-bold">$290 MXN</span>. ¿Hacemos entrega en Contry?</p>
+                <button onclick="confirmOrder()" class="px-3 py-1.5 rounded-lg bg-white text-zinc-950 text-xs font-bold hover:bg-lime-100 transition shadow-[0_0_25px_rgba(163,230,53,0.35)] flex items-center gap-1 mt-2">
+                  <span>Confirmar con pago contra entrega</span>
+                </button>
+                <div id="order-confirmed-local" class="hidden mt-2 flex items-start gap-2">
+                  <div class="bg-lime-400/15 border border-lime-400/40 text-lime-300 p-2 rounded-lg max-w-[75%]">
+                    <p class="text-sm text-lime-300 mb-1">✅ Pedido #C-202 confirmado. Pago contra entrega en Contry.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (tab === 'servicios') {
+          area.innerHTML = `
+            <div class="flex gap-2">
+              <div class="bg-[#17212C] text-zinc-100 p-3 rounded-xl rounded-tl-none border border-zinc-700 max-w-[80%]">
+                <p class="text-sm text-zinc-100 mb-1">Buenos días, quiero agendar una cita para mañana por la tarde.</p>
+                <span class="text-[10px] text-zinc-500">14:20</span>
+              </div>
+            </div>
+            <div class="flex justify-end gap-2">
+              <div class="bg-lime-400 text-zinc-950 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto relative">
+                <p class="text-sm text-white mb-2">Con gusto. Tenemos disponibles mañana a las <span class="font-bold">10:30 AM</span> y <span class="font-bold">4:30 PM</span> en nuestra sucursal del centro.</p>
+                <div class="flex gap-1 mt-2">
+                  <button onclick="scheduleAppt('Mañana 10:30 AM')" class="flex-1 px-3 py-1.5 rounded-lg bg-white text-zinc-950 text-xs font-bold hover:bg-lime-100 transition shadow-[0_0_25px_rgba(163,230,53,0.35)]">Mañana 10:30 AM</button>
+                  <button onclick="scheduleAppt('Mañana 4:30 PM')" class="flex-1 px-3 py-1.5 rounded-lg bg-white text-zinc-950 text-xs font-bold hover:bg-lime-100 transition shadow-[0_0_25px_rgba(163,230,53,0.35)]">Mañana 4:30 PM</button>
+                </div>
+                <div id="appt-confirmed" class="hidden mt-2 flex items-start gap-2">
+                  <div class="bg-lime-400/15 border border-lime-400/40 text-lime-300 p-2 rounded-lg max-w-[75%]">
+                    <p class="text-sm text-lime-300 mb-1">📅 Cita agendada para mañana. Recibirás recordatorio por WhatsApp una hora antes.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (tab === 'industrial') {
+          area.innerHTML = `
+            <div class="flex gap-2">
+              <div class="bg-[#17212C] text-zinc-100 p-3 rounded-xl rounded-tl-none border border-zinc-700 max-w-[80%]">
+                <p class="text-sm text-zinc-100 mb-1">Necesito cotización de 45 unidades modelo V-200 con entrega a Apodaca y factura.</p>
+                <span class="text-[10px] text-zinc-500">14:20</span>
+              </div>
+            </div>
+            <div class="flex justify-end gap-2">
+              <div class="bg-lime-400 text-zinc-950 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto relative">
+                <p class="text-sm text-white mb-2">¡Claro! Tenemos 62 unidades en stock. Con el descuento de volumen del 12%:</p>
+                <button onclick="confirmOrder()" class="px-3 py-1.5 rounded-lg bg-white text-zinc-950 text-xs font-bold hover:bg-lime-100 transition shadow-[0_0_25px_rgba(163,230,53,0.35)] flex items-center gap-1 mt-2">
+                  <span>Confirmar pedido y facturar</span>
+                </button>
+                <button onclick="transferToAgent()" class="px-3 py-1.5 rounded-lg bg-white text-zinc-950 text-xs font-bold hover:bg-lime-100 transition shadow-[0_0_25px_rgba(163,230,53,0.35)] flex items-center gap-1 mt-1">
+                  <span>Pasar a asesor humano</span>
+                </button>
+                <div id="order-confirmed-industrial" class="hidden mt-2 flex items-start gap-2">
+                  <div class="bg-lime-400/15 border border-lime-400/40 text-lime-300 p-2 rounded-lg max-w-[75%]">
+                    <p class="text-sm text-lime-300 mb-1">✅ Folio #B2B-809 generado y enviado a facturación.</p>
+                  </div>
+                </div>
+                <div class="bg-zinc-900/50 p-3 rounded-lg border border-zinc-700 mt-2 max-w-[80%] cursor-pointer" onclick="openPDFModal()">
+                  <div class="flex items-start gap-2 mb-1">
+                    <i class="fa-solid fa-file-pdf text-lime-400 text-[10px] mt-0.5"></i>
+                    <span class="text-xs font-bold text-lime-400">Cotizacion_Mayoreo_2026.pdf</span>
+                  </div>
+                  <p class="text-[10px] font-bold text-lime-400 uppercase tracking-tighter mt-1">Subtotal: $38,250 · IVA incluido · Entrega 24h</p>
+                  <button class="mt-2 text-[10px] font-bold text-lime-400 hover:text-lime-300 flex items-center gap-1">
+                    <span>Ver Cotización PDF</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        area.scrollTop = area.scrollHeight;
+      }, 700);
+    }
+
+    function confirmOrder() {
+      pauseHeroLoop();
+      const area = document.getElementById('hero-chat-area');
+      const bubble = document.createElement('div');
+      bubble.className = 'flex justify-end gap-2 mt-2';
+      bubble.innerHTML = `
+        <div class="bg-lime-400/15 border border-lime-400/40 text-lime-300 p-2 rounded-lg max-w-[75%]">
+          <p class="text-sm mb-1">✅ Pedido confirmado y enviado a facturación.</p>
+        </div>
+      `;
+      area.appendChild(bubble);
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function scheduleAppt(time) {
+      pauseHeroLoop();
+      document.getElementById('appt-confirmed').classList.remove('hidden');
+    }
+
+    function openPDFModal() {
+      pauseHeroLoop();
+      const modal = document.createElement('div');
+      modal.className = 'fixed inset-0 z-[60] flex items-center justify-center bg-black/50 backdrop-blur-sm';
+      modal.innerHTML = `
+        <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl border border-zinc-200">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="font-bold text-zinc-900 text-lg">Vista previa PDF</h3>
+            <button onclick="this.closest('.fixed').remove()" class="text-zinc-400 hover:text-zinc-600 text-xs">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <div class="flex items-center gap-2 mb-4">
+            <i class="fa-solid fa-file-pdf text-lime-400 text-2xl"></i>
+            <div>
+              <div class="font-bold text-zinc-900 text-sm">Cotizacion_Empresarial_2026.pdf</div>
+              <div class="text-[10px] text-zinc-500">45 unidades · Factura incluida</div>
+            </div>
+          </div>
+          <div class="bg-zinc-50 rounded-lg p-4 border border-zinc-200">
+            <div class="text-[10px] text-zinc-400 mb-1">Subtotal</div>
+            <div class="font-bold text-zinc-900 text-sm">$29,700 MXN</div>
+            <div class="text-[10px] text-zinc-400 mb-1">IVA (16%)</div>
+            <div class="font-bold text-zinc-900 text-sm">$4,752 MXN</div>
+            <div class="border-t border-zinc-200 mt-2 pt-2">
+              <div class="text-[10px] text-zinc-400 mb-1">Total</div>
+              <div class="font-bold text-lime-400 text-sm">$34,452 MXN</div>
+            </div>
+            <div class="text-[10px] text-lime-400 mt-2">✅ Entrega inmediata a sucursal</div>
+          </div>
+          <div class="mt-4">
+            <button onclick="this.closest('.fixed').remove()" class="w-full py-2.5 rounded-lg bg-lime-400 text-zinc-950 text-sm font-bold hover:bg-lime-300 transition">
+              Cerrar vista previa
+            </button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    function transferToAgent() {
+      pauseHeroLoop();
+      const area = document.getElementById('hero-chat-area');
+      const bubble = document.createElement('div');
+      bubble.className = 'flex justify-end gap-2 mt-2';
+      bubble.innerHTML = `
+        <div class="bg-lime-400/15 border border-lime-400/40 text-lime-300 p-2 rounded-lg max-w-[75%]">
+          <p class="text-sm mb-1">✅ Conversación pasada a asesor humano.</p>
+        </div>
+      `;
+      area.appendChild(bubble);
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function heroSendInput() {
+      pauseHeroLoop();
+      const input = document.getElementById('hero-input');
+      const txt = input.value.trim();
+      if (!txt) return;
+      const area = document.getElementById('hero-chat-area');
+      const typing = document.getElementById('hero-typing');
+
+      // User message
+      const uDiv = document.createElement('div');
+      uDiv.className = 'flex gap-2';
+      uDiv.innerHTML = `
+        <div class="bg-white text-zinc-900 p-3 rounded-xl rounded-tl-none border border-zinc-700 max-w-[80%]">
+          <p class="text-sm text-zinc-900 mb-1">${escapeHtml(txt)}</p>
+          <span class="text-[10px] text-zinc-500">Ahora</span>
+        </div>
+      `;
+      area.appendChild(uDiv);
+      input.value = '';
+      area.scrollTop = area.scrollHeight;
+
+      // Typing indicator
+      typing.style.display = 'block';
+      area.scrollTop = area.scrollHeight;
+
+      setTimeout(() => {
+        typing.style.display = 'none';
+
+        // Contextual reply
+        const q = txt.toLowerCase();
+        let reply = 'Gracias por tu mensaje. ¿En qué más puedo ayudarte hoy? Puedes visitar #contacto para cotizar tu sistema.';
+        if (q.includes('precio') || q.includes('costo') || q.includes('cuanto') || q.includes('cotizar')) {
+          reply = 'Cada proyecto se cotiza según el alcance. Visita #contacto y te preparamos una propuesta a la medida.';
+        } else if (q.includes('whatsapp') || q.includes('conectar')) {
+          reply = 'Conectamos el asistente a tu WhatsApp Business en minutos. Visita #contacto para empezar.';
+        } else if (q.includes('cita') || q.includes('agendar')) {
+          reply = 'Podemos agendar una cita para demostración. Visita #contacto y elige tu horario.';
+        }
+
+        const bDiv = document.createElement('div');
+        bDiv.className = 'flex justify-end gap-2';
+        bDiv.innerHTML = `
+          <div class="bg-lime-400 text-zinc-950 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto">
+            <p class="text-sm text-white mb-1">${reply}</p>
+            <span class="text-[10px] text-lime-300">Ahora</span>
+          </div>
+        `;
+        area.appendChild(bDiv);
+        area.scrollTop = area.scrollHeight;
+      }, 700);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    let heroPaused = false;
+
+    function pauseHeroLoop() {
+      heroPaused = true;
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    const INDUSTRIAL_IA_REPLY = `
+      <div class="flex justify-end gap-2">
+        <div class="bg-lime-400 text-zinc-950 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto relative">
+          <p class="text-sm text-white mb-2">¡Claro! Tenemos 62 unidades en stock. Con el descuento de volumen del 12%:</p>
+          <button onclick="confirmOrder()" class="px-3 py-1.5 rounded-lg bg-white text-zinc-950 text-xs font-bold hover:bg-lime-100 transition shadow-[0_0_25px_rgba(163,230,53,0.35)] flex items-center gap-1 mt-2">
+            <span>Confirmar pedido y facturar</span>
+          </button>
+          <button onclick="transferToAgent()" class="px-3 py-1.5 rounded-lg bg-white text-zinc-950 text-xs font-bold hover:bg-lime-100 transition shadow-[0_0_25px_rgba(163,230,53,0.35)] flex items-center gap-1 mt-1">
+            <span>Pasar a asesor humano</span>
+          </button>
+          <div class="bg-zinc-900/50 p-3 rounded-lg border border-zinc-700 mt-2 max-w-[80%] cursor-pointer" onclick="openPDFModal()">
+            <div class="flex items-start gap-2 mb-1">
+              <i class="fa-solid fa-file-pdf text-lime-400 text-[10px] mt-0.5"></i>
+              <span class="text-xs font-bold text-lime-400">Cotizacion_Mayoreo_2026.pdf</span>
+            </div>
+            <p class="text-[10px] font-bold text-lime-400 uppercase tracking-tighter mt-1">Subtotal: $38,250 · IVA incluido · Entrega 24h</p>
+            <button class="mt-2 text-[10px] font-bold text-lime-400 hover:text-lime-300 flex items-center gap-1">
+              <span>Ver Cotización PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const INDUSTRIAL_IA_FOLLOWUP = `
+      <div class="flex justify-end gap-2">
+        <div class="bg-lime-400 text-zinc-950 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto">
+          <p class="text-sm text-white mb-1">Sí, te envío el PDF por WhatsApp y aceptamos transferencia bancaria. ¿Te gustaría que confirmemos el pedido ahora?</p>
+          <span class="text-[10px] text-lime-300">Ahora</span>
+        </div>
+      </div>
+    `;
+
+    async function typeClientMsg(area, text, time) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex gap-2';
+      const bubble = document.createElement('div');
+      bubble.className = 'bg-[#17212C] text-zinc-100 p-3 rounded-xl rounded-tl-none border border-zinc-700 max-w-[80%]';
+      const p = document.createElement('p');
+      p.className = 'text-sm text-zinc-100 mb-1';
+      const timeSpan = document.createElement('span');
+      timeSpan.className = 'text-[10px] text-zinc-500';
+      timeSpan.textContent = time;
+      bubble.appendChild(p);
+      bubble.appendChild(timeSpan);
+      wrapper.appendChild(bubble);
+      area.appendChild(wrapper);
+      area.scrollTop = area.scrollHeight;
+
+      for (let i = 0; i < text.length; i++) {
+        p.textContent += text[i];
+        area.scrollTop = area.scrollHeight;
+        await sleep(60);
+      }
+    }
+
+    function appendHTML(area, html) {
+      const d = document.createElement('div');
+      d.innerHTML = html;
+      area.appendChild(d.firstElementChild);
+      area.scrollTop = area.scrollHeight;
+    }
+
+    async function heroLoop() {
+      const area = document.getElementById('hero-chat-area');
+      const typing = document.getElementById('hero-typing');
+
+      while (!heroPaused) {
+        area.innerHTML = '';
+        area.scrollTop = area.scrollHeight;
+
+        await sleep(300);
+
+        if (heroPaused) break;
+
+        // Client message 1 -> typewriter (~25ms/char) -> 500ms pause -> IA reply 1
+        typing.style.display = 'block';
+        area.scrollTop = area.scrollHeight;
+        await typeClientMsg(area, 'Necesito cotización de 45 unidades modelo V-200 con entrega a Apodaca y factura.', '14:20');
+        typing.style.display = 'none';
+
+        if (heroPaused) break;
+        await sleep(500);
+
+        appendHTML(area, INDUSTRIAL_IA_REPLY);
+
+        if (heroPaused) break;
+        await sleep(2000);
+
+        // Follow-up client message -> typewriter (~25ms/char) -> 500ms pause -> IA follow-up reply
+        typing.style.display = 'block';
+        area.scrollTop = area.scrollHeight;
+        await typeClientMsg(area, '¿Me envías la cotización en PDF por WhatsApp y aceptan transferencia?', '14:22');
+        typing.style.display = 'none';
+
+        if (heroPaused) break;
+        await sleep(500);
+
+        appendHTML(area, INDUSTRIAL_IA_FOLLOWUP);
+
+        if (heroPaused) break;
+        await sleep(6000);
+
+        if (heroPaused) break;
+        area.innerHTML = '';
+        area.scrollTop = area.scrollHeight;
+      }
+    }
+
+    function startHeroLoop() {
+      heroPaused = false;
+      heroLoop();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const splash = document.getElementById('vertice-splash');
+      setTimeout(() => {
+        splash.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => splash.remove(), 700);
+      }, 2500);
+
+      const input = document.getElementById('hero-input');
+      if (input) {
+        input.addEventListener('input', pauseHeroLoop);
+      }
+      startHeroLoop();
+    });
+
+    function quickReply(text) {
+      const box = document.getElementById('vertice-bot-msgs');
+      const uDiv = document.createElement('div');
+      uDiv.className = 'bg-lime-50 text-lime-950 p-3 rounded-xl rounded-tr-none ml-8 border border-lime-200';
+      uDiv.textContent = text;
+      box.appendChild(uDiv);
+      box.scrollTop = box.scrollHeight;
+
+      const q = text.toLowerCase();
+      let reply = 'En Vértice AI armamos sistemas comerciales con IA: páginas web, asistentes que responden, cotizan y agendan citas 24/7. Puedes ver ejemplos en Proyectos Reales o llenar el formulario para cotizar.';
+      if (q.includes('negocio local') || q.includes('tienda') || q.includes('comercio')) {
+        reply = 'Para comercios locales y tiendas, Creamos tu página web y un asistente por WhatsApp que toma pedidos, reserva citas y responde dudas 24/7. Ideal para restaurantes, salones, tiendas y servicios locales.';
+      } else if (q.includes('empresa') || q.includes('distribuidora') || q.includes('b2b') || q.includes('corporativo')) {
+        reply = 'Para empresas y distribuidoras, armamos catálogos inteligentes, fichas técnicas en PDF, cotizaciones automáticas y búsqueda de productos. Todo con tu marca y blindaje comercial.';
+      } else if (q.includes('whatsapp') || q.includes('conecta') || q.includes('conectar')) {
+        reply = 'Conectamos el asistente directamente a tu número de WhatsApp Business (o creamos uno nuevo). Los clientes te escriben y el IA responde al instante, 24/7, sin que tú instales nada extra.';
+      } else if (q.includes('página') || q.includes('informativa') || q.includes('web')) {
+        reply = 'Creamos páginas web profesionales, limpias y optimizadas para convertir visitas en mensajes. Ideal para profesionistas independientes y negocios locales.';
+      } else if (q.includes('asistente') || q.includes('ia')) {
+        reply = 'Nuestro asistente IA responde por WhatsApp 24/7, califica prospectos, genera cotizaciones en PDF y agenda citas automáticamente.';
+      } else if (q.includes('caso') || q.includes('proyecto')) {
+        reply = 'Nuestro caso destacado: catálogo de 26 productos, búsqueda instantánea, cotizaciones en PDF con tu marca y asistente de ventas IA 24/7. Puedes verlo en la sección Proyectos Reales.';
+      }
+
+      setTimeout(() => {
+        const bDiv = document.createElement('div');
+        bDiv.className = 'bg-white text-slate-800 p-3 rounded-xl rounded-tl-none mr-6 border border-slate-200';
+        bDiv.textContent = reply;
+        box.appendChild(bDiv);
+        box.scrollTop = box.scrollHeight;
+      }, 600);
+    }
+
+    function responderBot(e) {
+      e.preventDefault();
+      const input = document.getElementById('vertice-bot-input');
+      const txt = input.value.trim();
+      if (!txt) return;
+      const box = document.getElementById('vertice-bot-msgs');
+      const uDiv = document.createElement('div');
+      uDiv.className = 'bg-lime-50 text-lime-950 p-3 rounded-xl rounded-tr-none ml-8 border border-lime-200';
+      uDiv.textContent = txt;
+      box.appendChild(uDiv);
+      input.value = '';
+
+      const q = txt.toLowerCase();
+      let reply;
+
+      if (q.includes('dental') || q.includes('clínica') || q.includes('doctor') || q.includes('barber') || q.includes('spa') || q.includes('abogado') || q.includes('psicólogo') || q.includes('cita')) {
+        reply = 'Agendamos citas por WhatsApp las 24/7 con recordatorios automáticos, ideal para clínicas, dentistas, barberías, spas y consultorios.';
+      } else if (q.includes('ferretería') || q.includes('refacciones') || q.includes('tienda') || q.includes('distribuidora') || q.includes('materiales')) {
+        reply = 'Búsqueda instantánea de SKUs y refacciones por WhatsApp, con cotizaciones automáticas para tu tienda, taller o distribuidora.';
+      } else if (q.includes('restaurante') || q.includes('comida') || q.includes('taquería') || q.includes('pastelería') || q.includes('envío')) {
+        reply = 'Menú digital y pedidos automatizados por WhatsApp para restaurantes, taquerías y pastelerías, con confirmación de entrega.';
+      } else if (q.includes('industria') || q.includes('fábrica') || q.includes('empresa') || q.includes('constructora') || q.includes('servicios')) {
+        reply = 'Catálogo técnico, cotizaciones en PDF y transferencia ejecutiva para industrias, fábricas, constructoras y empresas de servicios.';
+      } else if (q.includes('humano') || q.includes('persona') || q.includes('asesor') || q.includes('hablar') || q.includes('contacto')) {
+        reply = '¡Claro! Te conecto con un asesor de Vértice AI. Llena el formulario de Diagnóstico abajo o escríbenos directo para atenderte en persona.';
+      } else {
+        reply = `Para un negocio como el tuyo ('${txt}') podemos automatizar atención y ventas 24/7. ¿Qué te urge más resolver primero: agendar citas, cotizar rápido o mostrar tu catálogo?`;
+      }
+
+      const bDiv = document.createElement('div');
+      bDiv.className = 'bg-white text-slate-800 p-3 rounded-xl rounded-tl-none mr-6 border border-slate-200';
+      bDiv.textContent = reply;
+      box.appendChild(bDiv);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function enviarCotizacion(e) {
+      e.preventDefault();
+      const st = document.getElementById('c-estado');
+      st.classList.remove('hidden');
+      st.textContent = 'Enviando solicitud...';
+
+      fetch('https://formspree.io/f/mqpbqdwl', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(e.target)
+      })
+        .then(() => {
+          st.textContent = '¡Gracias! Tu solicitud se envió correctamente.';
+          st.className = 'text-xs text-center text-lime-400';
+          e.target.reset();
+        })
+        .catch(() => {
+          st.textContent = 'Error al enviar. Inténtalo de nuevo o escríbenos directo por WhatsApp.';
+          st.className = 'text-xs text-center text-red-400';
+        });
+    }
+  </script>
+</body>
+</html>
