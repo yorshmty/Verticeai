@@ -124,8 +124,8 @@
                 </div>
               </div>
               <div class="flex justify-end gap-2">
-                <div class="bg-lime-400 text-zinc-950 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto relative">
-                  <p class="text-sm text-white mb-2">¡Claro! Tenemos 62 unidades en stock. Con el descuento de volumen del 12%:</p>
+                <div class="bg-zinc-800 text-zinc-100 border border-zinc-700 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto relative">
+                  <p class="text-sm text-zinc-100 mb-2">¡Claro! Tenemos 62 unidades en stock. Con el descuento de volumen del 12%:</p>
                   <button onclick="confirmOrder()" class="px-3 py-1.5 rounded-lg bg-white text-zinc-950 text-xs font-bold hover:bg-lime-100 transition shadow-[0_0_25px_rgba(163,230,53,0.35)] flex items-center gap-1 mt-2">
                     <span>Confirmar pedido y facturar</span>
                   </button>
@@ -538,6 +538,15 @@
 
       const area = document.getElementById('hero-chat-area');
       const typing = document.getElementById('hero-typing');
+      const headerName = document.getElementById('hero-header-name');
+
+      if (tab === 'local') {
+        headerName.textContent = 'Comercializadora Regia · Asistente IA';
+      } else if (tab === 'servicios') {
+        headerName.textContent = 'Clínica & Servicios · Asistente IA';
+      } else if (tab === 'industrial') {
+        headerName.textContent = 'Distribuidora Industrial del Norte · Asistente IA';
+      }
 
       // Show typing indicator
       typing.style.display = 'block';
@@ -555,8 +564,8 @@
               </div>
             </div>
             <div class="flex justify-end gap-2">
-              <div class="bg-lime-400 text-zinc-950 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto relative">
-                <p class="text-sm text-white mb-2">¡Claro! 2 combos clásicos + refresco = <span class="font-bold">$290 MXN</span>. ¿Hacemos entrega en Contry?</p>
+              <div class="bg-zinc-800 text-zinc-100 border border-zinc-700 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto relative">
+                <p class="text-sm text-zinc-100 mb-2">¡Claro! 2 combos clásicos + refresco = <span class="font-bold">$290 MXN</span>. ¿Hacemos entrega en Contry?</p>
                 <button onclick="confirmOrder()" class="px-3 py-1.5 rounded-lg bg-white text-zinc-950 text-xs font-bold hover:bg-lime-100 transition shadow-[0_0_25px_rgba(163,230,53,0.35)] flex items-center gap-1 mt-2">
                   <span>Confirmar con pago contra entrega</span>
                 </button>
@@ -577,8 +586,8 @@
               </div>
             </div>
             <div class="flex justify-end gap-2">
-              <div class="bg-lime-400 text-zinc-950 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto relative">
-                <p class="text-sm text-white mb-2">Con gusto. Tenemos disponibles mañana a las <span class="font-bold">10:30 AM</span> y <span class="font-bold">4:30 PM</span> en nuestra sucursal del centro.</p>
+              <div class="bg-zinc-800 text-zinc-100 border border-zinc-700 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto relative">
+                <p class="text-sm text-zinc-100 mb-2">Con gusto. Tenemos disponibles mañana a las <span class="font-bold">10:30 AM</span> y <span class="font-bold">4:30 PM</span> en nuestra sucursal del centro.</p>
                 <div class="flex gap-1 mt-2">
                   <button onclick="scheduleAppt('Mañana 10:30 AM')" class="flex-1 px-3 py-1.5 rounded-lg bg-white text-zinc-950 text-xs font-bold hover:bg-lime-100 transition shadow-[0_0_25px_rgba(163,230,53,0.35)]">Mañana 10:30 AM</button>
                   <button onclick="scheduleAppt('Mañana 4:30 PM')" class="flex-1 px-3 py-1.5 rounded-lg bg-white text-zinc-950 text-xs font-bold hover:bg-lime-100 transition shadow-[0_0_25px_rgba(163,230,53,0.35)]">Mañana 4:30 PM</button>
@@ -600,8 +609,8 @@
               </div>
             </div>
             <div class="flex justify-end gap-2">
-              <div class="bg-lime-400 text-zinc-950 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto relative">
-                <p class="text-sm text-white mb-2">¡Claro! Tenemos 62 unidades en stock. Con el descuento de volumen del 12%:</p>
+              <div class="bg-zinc-800 text-zinc-100 border border-zinc-700 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto relative">
+                <p class="text-sm text-zinc-100 mb-2">¡Claro! Tenemos 62 unidades en stock. Con el descuento de volumen del 12%:</p>
                 <button onclick="confirmOrder()" class="px-3 py-1.5 rounded-lg bg-white text-zinc-950 text-xs font-bold hover:bg-lime-100 transition shadow-[0_0_25px_rgba(163,230,53,0.35)] flex items-center gap-1 mt-2">
                   <span>Confirmar pedido y facturar</span>
                 </button>
@@ -665,7 +674,7 @@
           <div class="flex items-center gap-2 mb-4">
             <i class="fa-solid fa-file-pdf text-lime-400 text-2xl"></i>
             <div>
-              <div class="font-bold text-zinc-900 text-sm">Cotizacion_Empresarial_2026.pdf</div>
+              <div class="font-bold text-zinc-900 text-sm">Cotizacion_Mayoreo_2026.pdf</div>
               <div class="text-[10px] text-zinc-500">45 unidades · Factura incluida</div>
             </div>
           </div>
@@ -676,7 +685,7 @@
             <div class="font-bold text-zinc-900 text-sm">$4,752 MXN</div>
             <div class="border-t border-zinc-200 mt-2 pt-2">
               <div class="text-[10px] text-zinc-400 mb-1">Total</div>
-              <div class="font-bold text-lime-400 text-sm">$34,452 MXN</div>
+              <div class="font-bold text-lime-400 text-sm">$38,250 MXN (IVA incluido)</div>
             </div>
             <div class="text-[10px] text-lime-400 mt-2">✅ Entrega inmediata a sucursal</div>
           </div>
@@ -746,9 +755,9 @@
         const bDiv = document.createElement('div');
         bDiv.className = 'flex justify-end gap-2';
         bDiv.innerHTML = `
-          <div class="bg-lime-400 text-zinc-950 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto">
-            <p class="text-sm text-white mb-1">${reply}</p>
-            <span class="text-[10px] text-lime-300">Ahora</span>
+          <div class="bg-zinc-800 text-zinc-100 border border-zinc-700 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto">
+            <p class="text-sm text-zinc-100 mb-1">${reply}</p>
+            <span class="text-[10px] text-zinc-500">Ahora</span>
           </div>
         `;
         area.appendChild(bDiv);
@@ -774,8 +783,8 @@
 
     const INDUSTRIAL_IA_REPLY = `
       <div class="flex justify-end gap-2">
-        <div class="bg-lime-400 text-zinc-950 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto relative">
-          <p class="text-sm text-white mb-2">¡Claro! Tenemos 62 unidades en stock. Con el descuento de volumen del 12%:</p>
+        <div class="bg-zinc-800 text-zinc-100 border border-zinc-700 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto relative">
+          <p class="text-sm text-zinc-100 mb-2">¡Claro! Tenemos 62 unidades en stock. Con el descuento de volumen del 12%:</p>
           <button onclick="confirmOrder()" class="px-3 py-1.5 rounded-lg bg-white text-zinc-950 text-xs font-bold hover:bg-lime-100 transition shadow-[0_0_25px_rgba(163,230,53,0.35)] flex items-center gap-1 mt-2">
             <span>Confirmar pedido y facturar</span>
           </button>
@@ -798,9 +807,9 @@
 
     const INDUSTRIAL_IA_FOLLOWUP = `
       <div class="flex justify-end gap-2">
-        <div class="bg-lime-400 text-zinc-950 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto">
-          <p class="text-sm text-white mb-1">Sí, te envío el PDF por WhatsApp y aceptamos transferencia bancaria. ¿Te gustaría que confirmemos el pedido ahora?</p>
-          <span class="text-[10px] text-lime-300">Ahora</span>
+        <div class="bg-zinc-800 text-zinc-100 border border-zinc-700 p-3 rounded-xl rounded-tr-none max-w-[80%] ml-auto">
+          <p class="text-sm text-zinc-100 mb-1">Sí, te envío el PDF por WhatsApp y aceptamos transferencia bancaria. ¿Te gustaría que confirmemos el pedido ahora?</p>
+          <span class="text-[10px] text-zinc-500">Ahora</span>
         </div>
       </div>
     `;
