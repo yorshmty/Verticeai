@@ -104,7 +104,7 @@
               <div class="flex items-center gap-2">
                 <div class="w-6 h-6 rounded-lg bg-lime-400 flex items-center justify-center text-zinc-950 text-[10px] font-bold">V</div>
                 <div class="flex-1">
-                  <div class="text-xs font-bold text-zinc-100" id="hero-header-name">Distribuidora Industrial del Norte · Asistente IA</div>
+                  <div class="text-xs font-bold text-zinc-100" id="hero-header-name">Tu Empresa · Asistente IA</div>
                   <div class="flex items-center gap-1 text-[10px]">
                     <span class="w-1 h-1 rounded-full bg-emerald-500 animate-pulse"></span>
                     <span class="text-emerald-300">En línea · Respuesta &lt; 2 seg</span>
@@ -540,13 +540,7 @@
       const typing = document.getElementById('hero-typing');
       const headerName = document.getElementById('hero-header-name');
 
-      if (tab === 'local') {
-        headerName.textContent = 'Comercializadora Regia · Asistente IA';
-      } else if (tab === 'servicios') {
-        headerName.textContent = 'Clínica & Servicios · Asistente IA';
-      } else if (tab === 'industrial') {
-        headerName.textContent = 'Distribuidora Industrial del Norte · Asistente IA';
-      }
+      headerName.textContent = 'Tu Empresa · Asistente IA';
 
       // Show typing indicator
       typing.style.display = 'block';
