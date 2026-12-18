@@ -440,13 +440,13 @@
           <tr>
             <td class="p-6 text-zinc-400 uppercase tracking-wider text-xs font-bold">Planes</td>
             <td class="p-6 text-center whitespace-nowrap">
-              <a href="#contacto" class="px-4 py-2 rounded-lg bg-lime-400 text-zinc-950 font-bold text-xs border border-lime-400 hover:bg-lime-300 transition whitespace-nowrap">Elegir Esencial</a>
+              <a onclick="selectPlan('Esencial'); return false;" class="px-4 py-2 rounded-lg bg-lime-400 text-zinc-950 font-bold text-xs border border-lime-400 hover:bg-lime-300 transition whitespace-nowrap">Elegir Esencial</a>
             </td>
             <td class="p-6 text-center whitespace-nowrap">
-              <a href="#contacto" class="px-4 py-2 rounded-lg bg-lime-400 text-zinc-950 font-bold text-xs border border-lime-400 hover:bg-lime-300 transition whitespace-nowrap shadow-[0_0_25px_rgba(163,230,53,0.35)]">Elegir Crecimiento</a>
+              <a onclick="selectPlan('Crecimiento'); return false;" class="px-4 py-2 rounded-lg bg-lime-400 text-zinc-950 font-bold text-xs border border-lime-400 hover:bg-lime-300 transition whitespace-nowrap shadow-[0_0_25px_rgba(163,230,53,0.35)]">Elegir Crecimiento</a>
             </td>
             <td class="p-6 text-center whitespace-nowrap">
-              <a href="#contacto" class="px-4 py-2 rounded-lg bg-lime-400 text-zinc-950 font-bold text-xs border border-lime-400 hover:bg-lime-300 transition whitespace-nowrap">Solicitar Cotización</a>
+              <a onclick="selectPlan('Ingeniería a la Medida'); return false;" class="px-4 py-2 rounded-lg bg-lime-400 text-zinc-950 font-bold text-xs border border-lime-400 hover:bg-lime-300 transition whitespace-nowrap">Solicitar Cotización</a>
             </td>
           </tr>
         </tfoot>
@@ -1074,6 +1074,11 @@
           st.textContent = 'Error al enviar. Inténtalo de nuevo o escríbenos directo por WhatsApp.';
           st.className = 'text-xs text-center text-red-400';
         });
+    }
+
+    function selectPlan(planName) {
+      document.getElementById('c-detalle').value = 'Interés en paquete: ' + planName;
+      document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
     }
   </script>
 </body>
