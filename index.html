@@ -375,56 +375,66 @@
       <span class="text-xs font-bold uppercase tracking-widest text-lime-400">Paquetes</span>
       <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Planes para tu negocio</h2>
     </div>
-    <div class="grid sm:grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-      <div class="glass rounded-2xl p-8 space-y-4 flex flex-col border-zinc-800">
-        <div class="text-center">
-          <h3 class="font-display font-bold text-lg text-white">Esencial</h3>
-          <p class="text-lime-400 font-bold text-xl">$5,900 MXN <span class="text-xs font-normal text-zinc-400">implementación única (5-7 días)</span></p>
-          <p class="text-[10px] text-zinc-400 mt-1">Mantenimiento mensual opcional; APIs y licencias de terceros se pagan directo al proveedor.</p>
-        </div>
-        <ul class="space-y-2 text-zinc-400 text-sm">
-          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Asistente 24/7 en Web y WhatsApp</li>
-          <li class="flex items-center justify-start gap-2"><span class="text-zinc-600">✕</span>Catálogo inteligente con buscador</li>
-          <li class="flex items-center justify-start gap-2"><span class="text-zinc-600">✕</span>Fichas PDF automáticas con tu marca</li>
-          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Control humano en cierres</li>
-          <li class="flex items-center justify-start gap-2"><span class="text-zinc-600">✕</span>Integración a CRM / ERP y APIs</li>
-          <li class="flex items-center justify-start gap-2"><span class="text-zinc-600">✕</span>Soporte prioritario y capacitación</li>
-        </ul>
-        <a href="#contacto" class="mt-auto px-6 py-3 rounded-xl bg-lime-400 text-zinc-950 font-bold text-sm border border-lime-400 hover:bg-lime-300 transition text-center block">Elegir Esencial</a>
-      </div>
-      <div class="glass rounded-2xl p-8 space-y-4 flex flex-col border-lime-400/40 shadow-[0_0_25px_rgba(163,230,53,0.18)] relative">
-        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-lime-400 text-zinc-950 text-xs font-bold px-3 py-1 rounded-full">Más Popular</div>
-        <div class="text-center">
-          <h3 class="font-display font-bold text-lg text-white">Crecimiento</h3>
-          <p class="text-lime-400 font-bold text-xl">$12,900 MXN <span class="text-xs font-normal text-zinc-400">implementación única (2 semanas)</span></p>
-          <p class="text-[10px] text-zinc-400 mt-1">Mantenimiento mensual opcional; APIs y licencias de terceros se pagan directo al proveedor.</p>
-        </div>
-        <ul class="space-y-2 text-zinc-400 text-sm">
-          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Asistente 24/7 en Web y WhatsApp</li>
-          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Catálogo inteligente con buscador</li>
-          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Fichas PDF automáticas con tu marca</li>
-          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Control humano en cierres</li>
-          <li class="flex items-center justify-start gap-2"><span class="text-zinc-600">✕</span>Integración a CRM / ERP y APIs</li>
-          <li class="flex items-center justify-start gap-2"><span class="text-zinc-600">✕</span>Soporte prioritario y capacitación</li>
-        </ul>
-        <a href="#contacto" class="mt-auto px-6 py-3 rounded-xl bg-lime-400 text-zinc-950 font-bold text-sm border border-lime-400 hover:bg-lime-300 transition text-center block shadow-[0_0_25px_rgba(163,230,53,0.35)]">Elegir Crecimiento</a>
-      </div>
-      <div class="glass rounded-2xl p-8 space-y-4 flex flex-col border-zinc-800">
-        <div class="text-center">
-          <h3 class="font-display font-bold text-lg text-white">Ingeniería a la Medida</h3>
-          <p class="text-lime-400 font-bold text-xl">Cotización según alcance</p>
-          <p class="text-[10px] text-zinc-400 mt-1">Precios personalizados; APIs y licencias de terceros se cargan directo a tu cuenta de proveedor.</p>
-        </div>
-        <ul class="space-y-2 text-zinc-400 text-sm">
-          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Asistente 24/7 en Web y WhatsApp</li>
-          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Catálogo inteligente con buscador</li>
-          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Fichas PDF automáticas con tu marca</li>
-          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Control humano en cierres</li>
-          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Integración a CRM / ERP y APIs</li>
-          <li class="flex items-center justify-start gap-2"><i class="fa-solid fa-check text-lime-400"></i>Soporte prioritario y capacitación</li>
-        </ul>
-        <a href="#contacto" class="mt-auto px-6 py-3 rounded-xl bg-lime-400 text-zinc-950 font-bold text-sm border border-lime-400 hover:bg-lime-300 transition text-center block">Solicitar Cotización</a>
-      </div>
+    <div class="overflow-x-auto w-full bg-zinc-900/90 border border-zinc-800 rounded-3xl overflow-hidden">
+      <table class="w-full text-left text-sm border-collapse">
+        <thead class="bg-zinc-900/50 border-b border-zinc-800">
+          <tr>
+            <th class="p-6 text-zinc-400 uppercase tracking-wider text-xs font-bold">Beneficios</th>
+            <th class="p-6 text-white uppercase tracking-wider text-xs font-bold">Esencial</th>
+            <th class="p-6 text-white uppercase tracking-wider text-xs font-bold bg-emerald-500/10">Crecimiento</th>
+            <th class="p-6 text-white uppercase tracking-wider text-xs font-bold">Ingeniería a la Medida</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-zinc-800">
+          <tr class="bg-zinc-900 hover:bg-zinc-800/30 transition">
+            <td class="p-6 text-zinc-300 font-medium">Asistente 24/7 en Web y WhatsApp</td>
+            <td class="p-6 text-center"><i class="fa-solid fa-check text-lime-400"></i></td>
+            <td class="p-6 text-center"><i class="fa-solid fa-check text-lime-400"></i></td>
+            <td class="p-6 text-center"><i class="fa-solid fa-check text-lime-400"></i></td>
+          </tr>
+          <tr class="bg-zinc-900 hover:bg-zinc-800/30 transition">
+            <td class="p-6 text-zinc-300 font-medium">Catálogo inteligente con buscador</td>
+            <td class="p-6 text-center text-zinc-600">✕</td>
+            <td class="p-6 text-center"><i class="fa-solid fa-check text-lime-400"></i></td>
+            <td class="p-6 text-center"><i class="fa-solid fa-check text-lime-400"></i></td>
+          </tr>
+          <tr class="bg-zinc-900 hover:bg-zinc-800/30 transition">
+            <td class="p-6 text-zinc-300 font-medium">Fichas PDF automáticas con tu marca</td>
+            <td class="p-6 text-center text-zinc-600">✕</td>
+            <td class="p-6 text-center"><i class="fa-solid fa-check text-lime-400"></i></td>
+            <td class="p-6 text-center"><i class="fa-solid fa-check text-lime-400"></i></td>
+          </tr>
+          <tr class="bg-zinc-900 hover:bg-zinc-800/30 transition">
+            <td class="p-6 text-zinc-300 font-medium">Control humano en cierres</td>
+            <td class="p-6 text-center"><i class="fa-solid fa-check text-lime-400"></i></td>
+            <td class="p-6 text-center"><i class="fa-solid fa-check text-lime-400"></i></td>
+            <td class="p-6 text-center"><i class="fa-solid fa-check text-lime-400"></i></td>
+          </tr>
+          <tr class="bg-zinc-900 hover:bg-zinc-800/30 transition">
+            <td class="p-6 text-zinc-300 font-medium">Integración a CRM / ERP y APIs</td>
+            <td class="p-6 text-center text-zinc-600">✕</td>
+            <td class="p-6 text-center text-zinc-600">✕</td>
+            <td class="p-6 text-center"><i class="fa-solid fa-check text-lime-400"></i></td>
+          </tr>
+          <tr class="bg-zinc-900 hover:bg-zinc-800/30 transition">
+            <td class="p-6 text-zinc-300 font-medium">Soporte prioritario y capacitación</td>
+            <td class="p-6 text-center text-zinc-600">✕</td>
+            <td class="p-6 text-center text-zinc-600">✕</td>
+            <td class="p-6 text-center"><i class="fa-solid fa-check text-lime-400"></i></td>
+          </tr>
+          <tr>
+            <td class="p-6 text-zinc-300 font-bold text-white">Precio</td>
+            <td class="p-6 text-center"><span class="text-lime-400 font-bold">$5,900 MXN</span><br><span class="text-[10px] text-zinc-500">5-7 días</span></td>
+            <td class="p-6 text-center bg-emerald-500/10"><span class="text-lime-400 font-bold">$12,900 MXN</span><br><span class="text-[10px] text-zinc-500">2 semanas</span></td>
+            <td class="p-6 text-center"><span class="text-lime-400 font-bold">Cotización según alcance</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center w-full max-w-lg mx-auto">
+      <a href="#contacto" class="flex-1 px-6 py-3 rounded-xl bg-lime-400 text-zinc-950 font-bold text-sm border border-lime-400 hover:bg-lime-300 transition text-center block">Elegir Esencial</a>
+      <a href="#contacto" class="flex-1 px-6 py-3 rounded-xl bg-lime-400 text-zinc-950 font-bold text-sm border border-lime-400 hover:bg-lime-300 transition text-center block shadow-[0_0_25px_rgba(163,230,53,0.35)]">Elegir Crecimiento</a>
+      <a href="#contacto" class="flex-1 px-6 py-3 rounded-xl bg-lime-400 text-zinc-950 font-bold text-sm border border-lime-400 hover:bg-lime-300 transition text-center block">Solicitar Cotización</a>
     </div>
   </section>
 
